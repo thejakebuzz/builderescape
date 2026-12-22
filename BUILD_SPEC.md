@@ -73,11 +73,11 @@ Every relevant page MUST answer these 7 questions plainly, with the direct answe
 
 ## 5 Dedicated SEO Landing Pages
 Each built from verified `data/builders.json` facts, with unique `<title>`, meta description, canonical, OG tags, valid JSON-LD (`WebPage` + `BreadcrumbList` + `FAQPage` matching visible FAQs), direct answers to all 7 buyer questions for that specific platform, side-by-side `What You Keep` vs `What Stays Trapped` matrix, numbered `What To Do First Today` steps, official source citations, prominent **$49.95 Escape Plan** Stripe CTA, LockInIndex escalation strip, and quiet Scope & Terms at the bottom:
-1. `/rocket-new/` — Lead with exact Dec 31, 2026 permanent shutdown date, live countdown, and first action today.
-2. `/anything/` — Lead with Dec 11 editor shutoff, Jan 4, 2027 hosting cutoff, Mar 4, 2027 permanent deletion date, live countdown, and first action today (`anything.com/migrate`).
-3. `/bubble/` — Do NOT imply a shutdown.  Lead clearly with portability and ownership ("Bubble is active and not shutting down, but zero source code, workflows, or user passwords export when you leave").
-4. `/lovable/` — Do NOT imply a shutdown.  Lead clearly with portability and ownership ("Lovable is active and supports two-way GitHub sync, but OAuth, secrets, and Lovable Cloud databases need a clean cutover plan").
-5. `/webflow/` — Do NOT imply a shutdown.  Lead clearly with portability and ownership ("Webflow is active and exports clean static code on paid Workspace plans, but CMS collections, forms, memberships, and e-commerce stop working when you cancel").
+1. `/rocket-new/`: Lead with exact Dec 31, 2026 permanent shutdown date, live countdown, and first action today.
+2. `/anything/`: Lead with Dec 11 editor shutoff, Jan 4, 2027 hosting cutoff, Mar 4, 2027 permanent deletion date, live countdown, and first action today (`anything.com/migrate`).
+3. `/bubble/`: Do NOT imply a shutdown.  Lead clearly with portability and ownership ("Bubble is active and not shutting down, but zero source code, workflows, or user passwords export when you leave").
+4. `/lovable/`: Do NOT imply a shutdown.  Lead clearly with portability and ownership ("Lovable is active and supports two-way GitHub sync, but OAuth, secrets, and Lovable Cloud databases need a clean cutover plan").
+5. `/webflow/`: Do NOT imply a shutdown.  Lead clearly with portability and ownership ("Webflow is active and exports clean static code on paid Workspace plans, but CMS collections, forms, memberships, and e-commerce stop working when you cancel").
 
 ## Post-Payment Confirmation Page (`/confirmed/`)
 - `<meta name="robots" content="noindex, nofollow">` and EXCLUDED from `sitemap.xml`.
