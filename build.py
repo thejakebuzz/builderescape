@@ -1460,6 +1460,25 @@ def build_404() -> str:
 
 # --------------------------------------------------------------------------- write
 
+def build_open() -> str:
+    body = """
+<section class="hero" aria-labelledby="open-h">
+  <div class="wrap">
+    <h1 id="open-h">Opening BuilderEscape.</h1>
+    <p class="lede"><a href="/?v=3">Open BuilderEscape</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var go=function(){location.replace('/');};
+  try{fetch('/',{cache:'reload',credentials:'same-origin'}).then(go,go);}catch(e){go();}
+  setTimeout(go,4000);
+})();
+</script>
+"""
+    return page("/open/", "Opening BuilderEscape", "Opens the BuilderEscape homepage fresh, for browsers that still hold an old saved redirect.", body, [], robots="noindex, nofollow")
+
+
 def main() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -1477,6 +1496,7 @@ def main() -> None:
         write(f"{s}/index.html", build_task(s))
     write("confirmed/index.html", build_confirmed())
     write("404.html", build_404())
+    write("open/index.html", build_open())
     write("favicon.svg", FAVICON_SVG)
     shutil.copytree(ROOT / "assets" / "fonts", DIST / "assets" / "fonts", dirs_exist_ok=True)
     (DIST / "sample").mkdir(exist_ok=True)
@@ -1489,7 +1509,7 @@ def main() -> None:
     llms += [f"- [{TASKS[x]['h1']}]({SITE}/{x}/)" for x in TASK_SLUGS]
     llms += ["", "## Contact", "", f"- {EMAIL}", ""]
     write("llms.txt", chr(10).join(llms))
-    write("_headers", "/assets/fonts/*" + chr(10) + "  Cache-Control: public, max-age=31536000, immutable" + chr(10) + "/sample/*" + chr(10) + "  Cache-Control: public, max-age=86400" + chr(10))
+    write("_headers", "/assets/fonts/*" + chr(10) + "  Cache-Control: public, max-age=31536000, immutable" + chr(10) + "/sample/*" + chr(10) + "  Cache-Control: public, max-age=86400" + chr(10) + "/open/" + chr(10) + '  Clear-Site-Data: "cache"' + chr(10) + "  Cache-Control: no-store" + chr(10))
     write("og-image.svg", og_image_svg())
     urls = ["/"] + [f"/{s}/" for s in LANDING_SLUGS] + [f"/{s}/" for s in TASK_SLUGS]
     sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls)

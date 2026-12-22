@@ -34,7 +34,7 @@ STRIPE = build.STRIPE
 LANDING = build.LANDING_SLUGS
 TASKS = build.TASK_SLUGS
 INDEXED = ["/"] + [f"/{s}/" for s in LANDING] + [f"/{s}/" for s in TASKS]
-ALL_PAGES = INDEXED + ["/confirmed/"]
+ALL_PAGES = INDEXED + ["/confirmed/", "/open/"]
 
 # Dash characters are spelled as escapes so this file itself stays dash-free.
 DASH_CHARS = [chr(0x2014), chr(0x2013)]
@@ -193,7 +193,7 @@ def check_page(url_path: str, titles: dict, descs: dict) -> None:
         R.check(f'property="{og}"' in raw, f"{name}: missing {og}")
     R.check(f'property="og:url" content="{SITE}{url_path}"' in raw, f"{name}: og:url mismatch")
     robots = re.search(r'<meta name="robots" content="([^"]+)"', raw)
-    want = "noindex, nofollow" if url_path in ("/confirmed/", "/404.html") else "index, follow"
+    want = "noindex, nofollow" if url_path in ("/confirmed/", "/404.html", "/open/") else "index, follow"
     R.check(bool(robots) and robots.group(1) == want, f"{name}: robots meta should be '{want}'")
     R.check('href="/favicon.svg"' in raw, f"{name}: favicon link missing")
     for fam in ("/assets/fonts/spacegrotesk.woff2", "/assets/fonts/publicsans.woff2"):
