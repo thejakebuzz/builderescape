@@ -31,7 +31,7 @@ The buyer's name or company goes in `--client`.  If any item is missing, reply o
 **Minute 3 to 5: Triage scope.**
 Route instead of fulfilling (and refund through Stripe if the buyer prefers) when the case is clearly bigger than a checklist:
 - Micro-SaaS acquisition or sale in the $50K to $2M range, or complex live revenue apps: LockInIndex Exit Audits, https://lockinindex.com/audit/ ($149 Carve-Out Report or $1,500 Acquisition & SMB Exit Blueprint).
-- Buyer wants the move executed for them: LockInIndex Migration Pros, https://lockinindex.com/pros/.
+- Buyer wants hands-on help with the move: they can send a free triage request at LockInIndex Migration Pros, https://lockinindex.com/pros/.  Never promise a match, timing, or availability; no pros are listed there yet.
 
 **Minute 5 to 7: Generate the PDF.**
 ```bash
@@ -59,7 +59,7 @@ Reply to the intake email with the PDF attached.
 
 > Subject: Your Emergency Escape Plan (BE-2026-XXXX)
 >
-> Your Emergency Escape Plan is attached.  Start with Step 1 today, before you touch DNS or cancel billing.  If your case turns out bigger than a checklist, LockInIndex Exit Audits (lockinindex.com/audit/) and LockInIndex Migration Pros (lockinindex.com/pros/) are the next step.
+> Your Emergency Escape Plan is attached.  Start with Step 1 today, before you touch DNS or cancel billing.  If your case turns out bigger than a checklist, LockInIndex Exit Audits (lockinindex.com/audit/) are the next step, and for hands-on help you can send a free triage request at LockInIndex Migration Pros (lockinindex.com/pros/).
 
 ## Rules
 

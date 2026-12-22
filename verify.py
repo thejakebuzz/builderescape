@@ -192,7 +192,7 @@ def check_page(url_path: str, titles: dict, descs: dict) -> None:
         R.check(f'property="{og}"' in raw, f"{name}: missing {og}")
     R.check(f'property="og:url" content="{SITE}{url_path}"' in raw, f"{name}: og:url mismatch")
     robots = re.search(r'<meta name="robots" content="([^"]+)"', raw)
-    want = "noindex, nofollow" if url_path == "/confirmed/" else "index, follow"
+    want = "noindex, nofollow" if url_path in ("/confirmed/", "/404.html") else "index, follow"
     R.check(bool(robots) and robots.group(1) == want, f"{name}: robots meta should be '{want}'")
     R.check('href="/favicon.svg"' in raw, f"{name}: favicon link missing")
     for fam in ("Plus+Jakarta+Sans", "Inter", "JetBrains+Mono"):
@@ -352,12 +352,48 @@ def check_confirmed(raw: str, text: str) -> None:
     R.check(build.AUDIT in raw and build.PROS in raw, f"{n}: escalation strip missing")
 
 
+def check_404() -> None:
+    n = "/404.html"
+    f = DIST / "404.html"
+    if not R.check(f.exists(), "dist/404.html missing (Cloudflare Pages needs it to return HTTP 404)"):
+        return
+    raw = f.read_text(encoding="utf-8")
+    check_dashes(n, raw)
+    R.check(raw.lstrip().lower().startswith("<!doctype html>"), f"{n}: missing doctype")
+    R.check('<meta name="robots" content="noindex, nofollow">' in raw, f"{n}: must be noindex, nofollow")
+    R.check("<title>Page Not Found | BuilderEscape</title>" in raw, f"{n}: title missing")
+    R.check("This page is not here." in raw, f"{n}: 404 heading missing")
+    R.check('class="brand" href="/"' in raw and 'href="/">Back to the homepage' in raw, f"{n}: link to homepage missing")
+    for slug in LANDING:
+        R.check(f'class="guide" href="/{slug}/"' in raw, f"{n}: link to /{slug}/ guide missing")
+    R.check("site-footer" in raw and "scope-terms" in raw, f"{n}: brand footer or scope terms missing")
+    R.check(build.BRAND in raw, f"{n}: BuilderEscape brand missing")
+    R.check("vetted" not in raw.lower(), f"{n}: contains 'vetted'")
+    home = (DIST / "index.html").read_text(encoding="utf-8")
+    R.check(raw != home, f"{n}: must not be a copy of the homepage")
+
+
+def check_honest_pros() -> None:
+    files = sorted(DIST.rglob("*.html"))
+    for f in files:
+        s = f.read_text(encoding="utf-8")
+        rel = f"dist/{f.relative_to(DIST)}"
+        R.check("vetted" not in s.lower(), f"{rel}: contains 'vetted' (no Migration Pros are listed yet)")
+        if "LOCKININDEX MIGRATION PROS" in s:
+            R.check("free triage request" in s, f"{rel}: LockInIndex pros link without free triage request wording")
+    for src in ("build.py", "fulfill_escape.py", "FULFILLMENT_PLAYBOOK.md", "BUILD_SPEC.md"):
+        p = ROOT / src
+        if p.exists():
+            R.check("vetted" not in p.read_text(encoding="utf-8").lower(), f"{src}: contains 'vetted'")
+
+
 def check_assets() -> None:
     sm = DIST / "sitemap.xml"
     if R.check(sm.exists(), "sitemap.xml missing"):
         locs = re.findall(r"<loc>(.*?)</loc>", sm.read_text())
         R.check(sorted(locs) == sorted(SITE + p for p in INDEXED), f"sitemap.xml must list exactly the 6 indexable URLs, got {len(locs)}")
         R.check(not any("confirmed" in l for l in locs), "sitemap.xml must exclude /confirmed/")
+        R.check(not any("404" in l for l in locs), "sitemap.xml must exclude 404.html")
     rb = DIST / "robots.txt"
     if R.check(rb.exists(), "robots.txt missing"):
         R.check(f"Sitemap: {SITE}/sitemap.xml" in rb.read_text(), "robots.txt missing Sitemap line")
@@ -452,7 +488,8 @@ def main() -> int:
     for d, where in descs.items():
         R.check(len(where) == 1, f"duplicate meta description on {where}")
     html_files = sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*.html"))
-    R.check(len(html_files) == len(ALL_PAGES), f"unexpected HTML files in dist: {html_files}")
+    expected = sorted([p.lstrip("/") + "index.html" for p in ALL_PAGES] + ["404.html"])
+    R.check(html_files == expected, f"unexpected HTML files in dist: {html_files}")
 
     if "/" in pages:
         check_home(*pages["/"])
@@ -461,6 +498,8 @@ def main() -> int:
             check_landing(s, *pages[f"/{s}/"])
     if "/confirmed/" in pages:
         check_confirmed(*pages["/confirmed/"])
+    check_404()
+    check_honest_pros()
     check_assets()
     check_sources(deny)
     check_dist_denylist(deny)

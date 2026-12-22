@@ -220,7 +220,7 @@ def render_html(b: dict, serial: str, args, issued: date) -> str:
   </div>
   <div class="esc">
     <div><b>LockInIndex Exit Audits</b><br>lockinindex.com/audit/<br><span class="p">$149</span> Carve-Out Report  |  <span class="p">$1,500</span> Acquisition &amp; SMB Exit Blueprint for Micro-SaaS deals and complex live revenue apps.</div>
-    <div><b>LockInIndex Migration Pros</b><br>lockinindex.com/pros/<br>{e("Hand this plan to a vetted engineer if you want the move executed for you.")}</div>
+    <div><b>LockInIndex Migration Pros</b><br>lockinindex.com/pros/<br>{e("For hands-on help, you can send a free triage request.  A request is not a promise of a match, timing, or availability.")}</div>
   </div>
   <p class="src">Verified platform sources ({build.long_date(b['verified_date'])}): {srcs}</p>
 </div>
