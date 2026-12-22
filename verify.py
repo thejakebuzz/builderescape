@@ -196,7 +196,7 @@ def check_page(url_path: str, titles: dict, descs: dict) -> None:
     want = "noindex, nofollow" if url_path in ("/confirmed/", "/404.html") else "index, follow"
     R.check(bool(robots) and robots.group(1) == want, f"{name}: robots meta should be '{want}'")
     R.check('href="/favicon.svg"' in raw, f"{name}: favicon link missing")
-    for fam in ("/assets/fonts/newsreader.woff2", "/assets/fonts/publicsans.woff2"):
+    for fam in ("/assets/fonts/spacegrotesk.woff2", "/assets/fonts/publicsans.woff2"):
         R.check(fam in raw, f"{name}: self-hosted font {fam} not loaded")
     R.check("fonts.googleapis.com" not in raw, f"{name}: third-party Google Fonts request found")
 
