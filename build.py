@@ -202,7 +202,7 @@ MARK_SVG = (
     '<rect width="64" height="64" rx="14" fill="#0B0F17"/>'
     '<rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#1F2937" stroke-width="2"/>'
     '<path d="M34 15H20a5 5 0 0 0-5 5v24a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V30" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>'
-    '<path d="M29 35 49 15M36 15h13v13" fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<path d="M29 35 49 15M36 15h13v13" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
     "</svg>"
 )
 
@@ -210,7 +210,7 @@ FAVICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
     '<rect width="64" height="64" rx="14" fill="#0B0F17"/>'
     '<path d="M34 15H20a5 5 0 0 0-5 5v24a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V30" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>'
-    '<path d="M29 35 49 15M36 15h13v13" fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<path d="M29 35 49 15M36 15h13v13" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
     "</svg>\n"
 )
 
@@ -218,18 +218,18 @@ FAVICON_SVG = (
 def og_image_svg() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs>
-<radialGradient id="g" cx="0.82" cy="0.18" r="0.7"><stop offset="0" stop-color="#F97316" stop-opacity="0.35"/><stop offset="1" stop-color="#0B0F17" stop-opacity="0"/></radialGradient>
+<radialGradient id="g" cx="0.82" cy="0.18" r="0.7"><stop offset="0" stop-color="#1D4ED8" stop-opacity="0.35"/><stop offset="1" stop-color="#0B0F17" stop-opacity="0"/></radialGradient>
 <pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#1F2937" stroke-width="1"/></pattern>
 </defs>
 <rect width="1200" height="630" fill="#0B0F17"/><rect width="1200" height="630" fill="url(#p)"/><rect width="1200" height="630" fill="url(#g)"/>
 <g transform="translate(80 80) scale(1.6)">
 <rect width="64" height="64" rx="14" fill="#111827"/>
 <path d="M34 15H20a5 5 0 0 0-5 5v24a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V30" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
-<path d="M29 35 49 15M36 15h13v13" fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 35 49 15M36 15h13v13" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <text x="200" y="138" fill="#F8FAFC" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="44" font-weight="800">BuilderEscape</text>
 <text x="80" y="300" fill="#F8FAFC" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="64" font-weight="800">Your builder is closing.</text>
-<text x="80" y="380" fill="#F97316" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="64" font-weight="800">Your app does not have to.</text>
+<text x="80" y="380" fill="#6E9BFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="64" font-weight="800">Your app does not have to.</text>
 <text x="80" y="470" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="30">24-hour written Emergency Escape Plan  |  {PRICE} flat</text>
 <text x="80" y="560" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="26">ROCKET.NEW CLOSES {short_date('2026-12-31').upper()}  |  ANYTHING HOSTING ENDS {short_date('2027-01-04').upper()}</text>
 </svg>
@@ -601,7 +601,7 @@ def page(path: str, title: str, desc: str, body: str, blocks: list[dict], robots
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F5F0E6">
+<meta name="theme-color" content="#F4F5F7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{a(title)}">
@@ -612,7 +612,8 @@ def page(path: str, title: str, desc: str, body: str, blocks: list[dict], robots
 <meta name="twitter:title" content="{a(title)}">
 <meta name="twitter:description" content="{a(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.svg">
-<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/publicsans.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}{REDESIGN_CSS}</style>
 {ld}
@@ -771,11 +772,11 @@ def timeline_svg() -> str:
     xs = [140, 420, 700, 980]
     h = ['<svg class="tl-h" viewBox="0 0 1120 166" role="img" aria-labelledby="tlh-t" xmlns="http://www.w3.org/2000/svg">',
          '<title id="tlh-t">24-Hour Escape Timeline: Freeze and snapshot, extract and verify, auth email and DNS, owned stack live</title>',
-         '<defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="#F97316"/><stop offset="0.66" stop-color="#F97316"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>',
+         '<defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="0.66" stop-color="#1D4ED8"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>',
          '<line x1="140" y1="62" x2="980" y2="62" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>',
          '<line x1="140" y1="62" x2="980" y2="62" stroke="url(#tlg)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>']
     for i, (x, (hr, name, sub)) in enumerate(zip(xs, stages)):
-        col = "#10B981" if i == 3 else "#F97316"
+        col = "#10B981" if i == 3 else "#1D4ED8"
         h.append(f'<circle cx="{x}" cy="62" r="22" fill="#111827" stroke="{col}" stroke-width="3"/>'
                  f'<text x="{x}" y="68" text-anchor="middle" fill="{col}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">{i + 1:02d}</text>'
                  f'<text x="{x}" y="22" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.5">{hr}</text>'
@@ -787,7 +788,7 @@ def timeline_svg() -> str:
          '<line x1="30" y1="34" x2="30" y2="370" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>']
     for i, (hr, name, sub) in enumerate(stages):
         y = 34 + i * 112
-        col = "#10B981" if i == 3 else "#F97316"
+        col = "#10B981" if i == 3 else "#1D4ED8"
         v.append(f'<circle cx="30" cy="{y}" r="18" fill="#111827" stroke="{col}" stroke-width="3"/>'
                  f'<text x="30" y="{y + 5}" text-anchor="middle" fill="{col}" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">{i + 1:02d}</text>'
                  f'<text x="64" y="{y - 6}" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">{hr}</text>'
