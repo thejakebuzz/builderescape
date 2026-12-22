@@ -35,7 +35,7 @@ Every relevant page MUST answer these 7 questions plainly, with the direct answe
 6. **What exactly do I get for $49.95, when, and why pay instead of using a free guide or ChatGPT?**
    - Promise ONLY what `fulfill_escape.py` actually produces: a custom serialized 2-to-3 page PDF Emergency Escape Plan (`BE-2026-XXXX`) delivered by email within 24 hours of receiving your 4 intake details, covering (a) Trapped-Asset Risk Map, (b) Ordered Extraction Checklist, (c) DNS, Email, Auth & Payment Cutover Sequence, and (d) Recommended A-Rated Target Stack.  Explain plainly why pay $49.95 instead of a generic blog post or ChatGPT: generic advice misses platform-specific cancellation traps (like Bubble file URL death, non-exportable password hashes, or Anything's March 4 deletion cutoff) and gives no ordered sequence tailored to your exact domain, auth, database, and payment setup.
 7. **What if my case is too big for this plan?**
-   - Route directly to **LockInIndex Exit Audits** (`https://lockinindex.com/audit/`) for a **$149 Carve-Out Report** or **$1,500 Acquisition & SMB Exit Blueprint** (for Micro-SaaS deals or complex live revenue apps), or **LockInIndex Migration Pros** (`https://lockinindex.com/pros/`) if you want a vetted engineer to execute the move.
+   - Route directly to **LockInIndex Exit Audits** (`https://lockinindex.com/audit/`) for a **$149 Carve-Out Report** or **$1,500 Acquisition & SMB Exit Blueprint** (for Micro-SaaS deals or complex live revenue apps), or, for hands-on help, a free triage request at **LockInIndex Migration Pros** (`https://lockinindex.com/pros/`), with no promise of a match, timing, or availability (no pros are listed yet).
 
 ## Brand & Visual Identity (Distinct Sister Brand to LockInIndex - NOT a clone)
 - **Palette:**
@@ -68,7 +68,7 @@ Every relevant page MUST answer these 7 questions plainly, with the direct answe
 8. **Plain-English Buyer FAQ Section (Visible FAQs + Matching `FAQPage` JSON-LD):**
    - Uses all 7 buyer questions above, with direct answer-first prose.
 9. **Escalation Funnel to LockInIndex ("Case Too Big for a $49.95 Plan?"):**
-   - Clean 2-card strip routing complex live SMB apps and Micro-SaaS acquisitions ($50K to $2M) to **LockInIndex Exit Audits** (`https://lockinindex.com/audit/`: $149 Carve-Out Report or $1,500 Acquisition & SMB Exit Blueprint) and hands-on engineering execution to **LockInIndex Migration Pros** (`https://lockinindex.com/pros/`).
+   - Clean 2-card strip routing complex live SMB apps and Micro-SaaS acquisitions ($50K to $2M) to **LockInIndex Exit Audits** (`https://lockinindex.com/audit/`: $149 Carve-Out Report or $1,500 Acquisition & SMB Exit Blueprint) and a free triage request for hands-on help to **LockInIndex Migration Pros** (`https://lockinindex.com/pros/`).
 10. **Quiet Scope & Terms Footer Block.**
 
 ## 5 Dedicated SEO Landing Pages

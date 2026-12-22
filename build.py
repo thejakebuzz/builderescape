@@ -294,8 +294,8 @@ def escalation_strip() -> str:
       </a>
       <a class="esc-card" href="{PROS}">
         <p class="esc-kicker mono">LOCKININDEX MIGRATION PROS</p>
-        <h3>{t("Want a vetted engineer to execute the move for you?")}</h3>
-        <p class="esc-note">{t("Hand your Escape Plan, or your whole migration, to a vetted engineer for hands-on execution.")}</p>
+        <h3>{t("Want hands-on help with the move?")}</h3>
+        <p class="esc-note">{t("You can send a free triage request at lockinindex.com/pros/ for hands-on help.  A request is not a promise of a match, timing, or availability.")}</p>
         <span class="esc-go">lockinindex.com/pros/ &rarr;</span>
       </a>
     </div>
@@ -375,6 +375,9 @@ p{margin:0 0 1em}.mono{font-family:var(--fm);font-variant-numeric:tabular-nums;l
 .proof{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
 .proof li{font-family:var(--fm);font-size:.78rem;color:#E2E8F0;border:1px solid rgba(148,163,184,.22);background:rgba(17,24,39,.7);border-radius:999px;padding:6px 12px}
 .proof li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--em);margin-right:8px;vertical-align:middle}
+.nf-guides{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:8px}.nf-guides .guide:nth-child(-n+2){grid-column:span 3}.nf-guides .guide:nth-child(n+3){grid-column:span 2}
+@media (max-width:1020px){.nf-guides{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-guides .guide:nth-child(n){grid-column:span 1}}
+@media (max-width:520px){.nf-guides{grid-template-columns:minmax(0,1fr)}}
 .eyebrow{font-family:var(--fm);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--em2);font-weight:700;margin-bottom:12px}
 .dark .eyebrow{color:var(--em)}.eyebrow-amber,.dark .eyebrow-amber{color:var(--amber)}
 /* checker */
@@ -656,8 +659,8 @@ Q6_GENERIC = (
 Q7_GENERIC = (
     "Route it to LockInIndex instead of forcing it into a checklist.  LockInIndex Exit Audits (lockinindex.com/audit/) "
     "offers a $149 Carve-Out Report or a $1,500 Acquisition & SMB Exit Blueprint for Micro-SaaS deals and complex live "
-    "revenue apps, and LockInIndex Migration Pros (lockinindex.com/pros/) is the route if you want a vetted engineer to "
-    "execute the move."
+    "revenue apps.  If you want hands-on help, you can send a free triage request at LockInIndex Migration Pros "
+    "(lockinindex.com/pros/), with no promise of a match, timing, or availability."
 )
 
 Q3_CORE = (
@@ -818,7 +821,7 @@ def build_home() -> str:
          "You need a clean technical checklist, a trapped-asset map, and an escalation path when the build is bigger "
          "than a checklist.",
          [("/lovable/", "Lovable cutover checklist &rarr;"), ("/webflow/", "Webflow export map &rarr;"),
-          (PROS, "Hand off to LockInIndex Migration Pros &rarr;")]),
+          (PROS, "Free triage request at LockInIndex &rarr;")]),
     ]
     bcards = []
     for i, (cls, k, h3, p, links) in enumerate(buyers, 1):
@@ -1189,6 +1192,38 @@ def build_confirmed() -> str:
                 robots="noindex, nofollow")
 
 
+def build_404() -> str:
+    cards = []
+    for s in LANDING_SLUGS:
+        b = BUILDERS[s]
+        if is_shutdown(b):
+            meta = f'<span class="g-meta u">SHUTDOWN &middot; {short_date(b["shutdown_date"]).upper()}</span>'
+            go = "Cutoff date + first step &rarr;"
+        else:
+            meta = f'<span class="g-meta s">ACTIVE &middot; NOT SHUTTING DOWN</span>'
+            go = "Portability + ownership &rarr;"
+        cards.append(f'<a class="guide" href="/{s}/"><strong>{a(short_name(b))}</strong>{meta}<p>{t(b["summary"])}</p><span class="go">{go}</span></a>')
+    body = f"""
+<section class="hero" aria-labelledby="nf-h">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-amber mono">Error 404</p>
+    <h1 id="nf-h">This page is not here.</h1>
+    <p class="lede">{t("The address may be mistyped, or the page may have moved.  Your escape route is one click away: start at the homepage, or open the guide for your platform.")}</p>
+    <div class="btn-row" style="margin:20px 0 0"><a class="btn btn-amber" href="/">Back to the homepage &rarr;</a><a class="btn btn-line" href="{STRIPE}">Get the {PRICE} Escape Plan</a></div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="nf-g">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Platform escape guides</p><h2 id="nf-g">Pick your platform</h2></div>
+    <div class="nf-guides">{''.join(cards)}</div>
+  </div>
+</section>
+"""
+    title = "Page Not Found | BuilderEscape"
+    desc = "This page is not here.  Go back to the BuilderEscape homepage or open the Rocket.new, Anything, Bubble, Lovable, or Webflow escape guide."
+    return page("/404.html", title, desc, body, [], robots="noindex, nofollow")
+
+
 # --------------------------------------------------------------------------- write
 
 def main() -> None:
@@ -1205,6 +1240,7 @@ def main() -> None:
     for s in LANDING_SLUGS:
         write(f"{s}/index.html", build_landing(s))
     write("confirmed/index.html", build_confirmed())
+    write("404.html", build_404())
     write("favicon.svg", FAVICON_SVG)
     write("og-image.svg", og_image_svg())
     urls = ["/"] + [f"/{s}/" for s in LANDING_SLUGS]
