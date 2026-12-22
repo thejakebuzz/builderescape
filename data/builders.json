@@ -1669,7 +1669,7 @@
     "shutdown_date": "2027-01-04",
     "score": 28,
     "grade": "F",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verdict": "ACTIVE SHUTDOWN: Sign-ups are closed, the editor turned off Dec 11, 2026, hosting shuts off Jan 4, 2027, and unexported projects are permanently deleted Mar 4, 2027. Export immediately at anything.com/migrate.",
     "summary": "AI app builder (formerly create.xyz) shutting down hosting on Jan 4, 2027 with permanent deletion Mar 4, 2027.",
     "export_difficulty": "Urgent",
@@ -1728,12 +1728,12 @@
     ],
     "sources": [
       {
-        "title": "Anything Shutdown Dates & Migration Guide",
-        "url": "https://genvibe.pro/blog/anything-shutting-down"
+        "title": "Anything docs: Anything is closing, timeline and how to move your apps",
+        "url": "https://www.anything.com/docs/closure"
       },
       {
-        "title": "Anything App Builder Shutdown Export Guide",
-        "url": "https://notjuzapp.com/blogs/anything-app-builder-shutdown-export-guide"
+        "title": "Anything docs: export your project code",
+        "url": "https://www.anything.com/docs/share/export"
       }
     ]
   },
@@ -1745,8 +1745,8 @@
     "shutdown_date": "2026-12-31",
     "score": 22,
     "grade": "F",
-    "verified_date": "2026-12-21",
-    "verdict": "EMERGENCY SHUTDOWN (10 DAYS LEFT): Rocket.new closes permanently on December 31, 2026. All accounts, projects, data, and hosted custom-domain sites go offline permanently on Dec 31.",
+    "verified_date": "2026-12-22",
+    "verdict": "EMERGENCY SHUTDOWN: Rocket.new closes permanently on December 31, 2026. All accounts, projects, data, and hosted custom-domain sites go offline permanently on Dec 31.",
     "summary": "AI app builder (formerly DhiWise) shutting down completely on December 31, 2026.",
     "export_difficulty": "Urgent",
     "recommended_exit": "cloudflare-pages",
@@ -1803,12 +1803,20 @@
     ],
     "sources": [
       {
-        "title": "Rocket.new Shuts Down December 31: Export & Timeline",
-        "url": "https://enjoy.dev/blog/rocket-shutdown-december-31/"
+        "title": "Rocket.new app notice: download your code and data by December 31, 2026",
+        "url": "https://www.rocket.new/docs"
       },
       {
-        "title": "Rocket.new Shutdown Checklist (Dec 5 & Dec 31)",
-        "url": "https://dev.to/genvibe/rocketnew-shutdown-checklist-what-to-save-before-december-5-and-december-31-4bde"
+        "title": "Rocket docs: migrate with code download",
+        "url": "https://docs.rocket.new/help/migrate-to-vercel/code-download"
+      },
+      {
+        "title": "Rocket docs: migrate with GitHub Sync",
+        "url": "https://docs.rocket.new/help/migrate-to-vercel/github-sync"
+      },
+      {
+        "title": "Rocket docs: migrate your mobile app AI functions before the shutdown",
+        "url": "https://docs.rocket.new/help/migrate-mobile-app"
       }
     ]
   },
