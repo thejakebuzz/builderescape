@@ -32,7 +32,8 @@ CONFIG = build.CONFIG
 SITE = build.SITE
 STRIPE = build.STRIPE
 LANDING = build.LANDING_SLUGS
-INDEXED = ["/"] + [f"/{s}/" for s in LANDING]
+TASKS = build.TASK_SLUGS
+INDEXED = ["/"] + [f"/{s}/" for s in LANDING] + [f"/{s}/" for s in TASKS]
 ALL_PAGES = INDEXED + ["/confirmed/"]
 
 # Dash characters are spelled as escapes so this file itself stays dash-free.
@@ -195,8 +196,9 @@ def check_page(url_path: str, titles: dict, descs: dict) -> None:
     want = "noindex, nofollow" if url_path in ("/confirmed/", "/404.html") else "index, follow"
     R.check(bool(robots) and robots.group(1) == want, f"{name}: robots meta should be '{want}'")
     R.check('href="/favicon.svg"' in raw, f"{name}: favicon link missing")
-    for fam in ("Plus+Jakarta+Sans", "Inter", "JetBrains+Mono"):
-        R.check(fam in raw, f"{name}: Google Font {fam} not loaded")
+    for fam in ("/assets/fonts/newsreader.woff2", "/assets/fonts/publicsans.woff2"):
+        R.check(fam in raw, f"{name}: self-hosted font {fam} not loaded")
+    R.check("fonts.googleapis.com" not in raw, f"{name}: third-party Google Fonts request found")
 
     # dashes, banned words, fabrication, hygiene
     check_dashes(name, raw)
@@ -273,7 +275,7 @@ def check_page(url_path: str, titles: dict, descs: dict) -> None:
     # FAQ parity + required questions
     vq = [norm(strip_tags(x)) for x in re.findall(r'<span class="faq-q-text">(.*?)</span>', raw, re.S)]
     va = [norm(strip_tags(x)) for x in re.findall(r'<p class="faq-a">(.*?)</p>', raw, re.S)]
-    if url_path in INDEXED:
+    if url_path in INDEXED and url_path not in [f"/{x}/" for x in TASKS]:
         R.check(vq == [norm(q) for q in build.QUESTIONS], f"{name}: visible FAQ must use the 7 exact buyer questions in order")
         if R.check(faq is not None, f"{name}: FAQPage JSON-LD missing"):
             sq = [norm(e["name"]) for e in faq["mainEntity"]]
@@ -298,12 +300,15 @@ def check_home(raw: str, text: str) -> None:
     for slug in CONFIG["featured_checker_slugs"]:
         R.check(f'data-slug="{slug}"' in raw and f'<option value="{slug}"' in raw, f"{n}: checker missing platform {slug}")
     R.check(raw.count('class="pill"') == 12, f"{n}: checker must have 12 pills")
-    for stage in ("HOUR 00", "FREEZE &amp; SNAPSHOT", "HOUR 06", "EXTRACT &amp; VERIFY", "HOUR 18", "AUTH, EMAIL &amp; DNS", "HOUR 24", "OWNED STACK LIVE"):
+    for stage in ("Hour 00", "Freeze and snapshot", "Hour 06", "Extract and verify", "Hour 18", "Auth, email and DNS", "Hour 24", "Owned stack live"):
         R.check(stage in raw, f"{n}: timeline stage '{stage}' missing")
-    R.check('id="whats-inside"' in raw and "BE-2026-4812" in raw, f"{n}: PDF preview card missing")
+        R.check(stage in raw, f"{n}: timeline stage '{stage}' missing")
+    R.check('id="whats-inside"' in raw and '/sample/sample-plan-p1.webp' in raw and '/sample/sample-plan-p2.webp' in raw, f"{n}: sample plan pages missing")
+    R.check('/sample/sample-plan-p1-top.webp' in raw[raw.index('<section class="hero home-hero"'):raw.index('</section>', raw.index('<section class="hero home-hero"'))], f"{n}: hero must show the sample plan")
+    R.check(raw.index('id="whats-inside"') < raw.index('id="checker"'), f"{n}: the plan and sample must come before the checker")
     R.check("Your builder closes in" in t and "Your app does not have to die with it." in t, f"{n}: hero headline missing")
     R.check("No discovery calls.  No agency retainer." in html.unescape("".join(text)), f"{n}: hero subhead missing")
-    for p in ("24-hour async PDF", "Flat $49.95, one-time", "Verified platform teardowns"):
+    for p in ("within 24 hours of receiving your 4 intake details", "flat, one-time"):
         R.check(p in t, f"{n}: proof strip item '{p}' missing")
     R.check(build.AUDIT in raw and build.PROS in raw, f"{n}: LockInIndex escalation links missing")
     R.check(build.EMAIL in raw, f"{n}: intake email missing")

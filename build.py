@@ -33,7 +33,7 @@ CHECKER_SLUGS = CONFIG["featured_checker_slugs"]
 LANDING_SLUGS = CONFIG["landing_page_slugs"]
 
 # Countdown copy is anchored to the verified dataset date unless overridden.
-TODAY = date.fromisoformat(os.environ.get("BE_TODAY", "2026-12-21"))
+TODAY = date.fromisoformat(os.environ.get("BE_TODAY", "2026-12-22"))
 ROCKET_CUTOFF = "2026-12-31T23:59:59Z"
 ANYTHING_CUTOFF = "2027-01-04T23:59:59Z"
 
@@ -311,12 +311,15 @@ def footer() -> str:
       <p>{t("Written 24-hour Emergency Escape Plans for apps stuck on closing or lock-in-heavy builders.")}</p>
       <p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
     <div><p class="foot-h">Escape guides</p><ul>{guides}</ul></div>
-    <div><p class="foot-h">Plan</p><ul><li><a href="{STRIPE}">Get the {PRICE} Escape Plan</a></li><li><a href="/#whats-inside">What is inside the PDF</a></li><li><a href="/#how">How it works</a></li><li><a href="/#faq">Buyer FAQ</a></li></ul></div>
+    <div><p class="foot-h">Urgent questions</p><ul><li><a href="/export-your-code/">Export your code</a></li><li><a href="/move-your-database/">Move your database</a></li><li><a href="/keep-your-domain/">Keep your domain</a></li></ul></div>
+    <div><p class="foot-h">Plan</p><ul><li><a href="{STRIPE}">Get the {PRICE} Escape Plan</a></li><li><a href="/#whats-inside">What is inside the PDF</a></li><li><a href="/#whats-inside">How it works</a></li><li><a href="/#faq">Buyer FAQ</a></li></ul></div>
     <div><p class="foot-h">Bigger cases</p><ul><li><a href="{AUDIT}">LockInIndex Exit Audits</a></li><li><a href="{PROS}">LockInIndex Migration Pros</a></li><li><a href="{CONFIG['escalation']['lockinindex_home_url']}">LockInIndex</a></li></ul></div>
   </div>
   <div class="scope-terms" id="scope-terms"><div class="wrap"><p>{t(SCOPE_TERMS)}</p><p class="foot-copy">&copy; {TODAY.year} {BRAND}</p></div></div>
 </footer>"""
 
+
+REDESIGN_CSS = (ROOT / "redesign.css").read_text(encoding="utf-8")
 
 CSS = r"""
 :root{--ob:#0B0F17;--ob2:#111827;--ob3:#1F2937;--amber:#F97316;--amber2:#EA580C;--em:#10B981;--em2:#059669;--white:#FFFFFF;--slate:#F8FAFC;--line:#E2E8F0;--ink:#0F172A;--body:#334155;--muted:#64748B;
@@ -536,7 +539,7 @@ p{margin:0 0 1em}.mono{font-family:var(--fm);font-variant-numeric:tabular-nums;l
 .copied{font-family:var(--fm);font-size:.8rem;color:var(--em2);align-self:center}
 /* footer */
 .site-footer{background:var(--ob);color:#94A3B8;font-size:.9rem;border-top:1px solid var(--ob3)}
-.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding-top:48px;padding-bottom:36px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:28px;padding-top:48px;padding-bottom:36px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.foot a{color:#CBD5E1;text-decoration:none}.foot a:hover{color:#fff}
 .foot-brand p{margin:12px 0 0}.foot-h{font-family:var(--fm);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#64748B;margin-bottom:10px}
 .scope-terms{border-top:1px solid var(--ob3);background:#06080D;padding:18px 0 22px;font-size:.76rem;color:#64748B;line-height:1.55}
@@ -598,7 +601,7 @@ def page(path: str, title: str, desc: str, body: str, blocks: list[dict], robots
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0B0F17">
+<meta name="theme-color" content="#F5F0E6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{a(title)}">
@@ -609,10 +612,9 @@ def page(path: str, title: str, desc: str, body: str, blocks: list[dict], robots
 <meta name="twitter:title" content="{a(title)}">
 <meta name="twitter:description" content="{a(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
-<style>{CSS}</style>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/publicsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>{CSS}{REDESIGN_CSS}</style>
 {ld}
 </head>
 <body>
@@ -795,6 +797,27 @@ def timeline_svg() -> str:
     return "".join(h) + "".join(v)
 
 
+def sample_sheets() -> str:
+    return f"""<figure class="sheets">
+      <span class="sheet-tag">Sample plan</span>
+      <a class="sheet sheet-back" href="/sample/sample-plan-p2.webp" aria-label="Open sample plan page 2"><img src="/sample/sample-plan-p2-top.webp" width="1224" height="665" alt="" loading="eager" decoding="async"></a>
+      <a class="sheet sheet-front" href="/sample/sample-plan-p1.webp" aria-label="Open sample plan page 1"><img src="/sample/sample-plan-p1-top.webp" width="1224" height="792" alt="Sample Emergency Escape Plan for a Rocket.new app, page 1: deadline brief, client details and bottom line" fetchpriority="high" decoding="async"></a>
+      <figcaption>A real sample from our plan template, written for a sample Rocket.new app.  <a href="#whats-inside">See all 3 pages</a></figcaption>
+    </figure>"""
+
+
+def sample_mobile() -> str:
+    rows = [("01", "Today", "Log in to rocket.new today and sync every project to GitHub AND download local ZIP archives plus any Android APKs.", "today"),
+            ("02", "Step 2", "Export any connected databases, environment variables, and API keys.", ""),
+            ("03", "Step 3", "Deploy your GitHub repository to Cloudflare Pages or Vercel and update custom domain DNS records before December 31, 2026.", "")]
+    lis = "".join(f'<li class="{c}"><span class="sn">{n}</span><span class="sx"><b>{k}</b> {t(x)}</span></li>' for n, k, x, c in rows)
+    return f"""<figure class="sample-m">
+      <figcaption><span class="sheet-tag-inline">Inside the sample plan</span> Page 2 of 3: your extraction checklist, in order.</figcaption>
+      <div class="sheet excerpt"><p class="ex-h"><span>03</span> Ordered Extraction Checklist: Step 1 Today to Verification</p><ol class="ex-list">{lis}</ol><p class="ex-more">Steps 04 to 06 verify every export, store a second copy, and test the new host.</p></div>
+      <p class="sample-m-more"><a href="#whats-inside">See all 3 sample pages</a> or <a href="/sample/builderescape-sample-plan.pdf">open the sample PDF</a></p>
+    </figure>"""
+
+
 def build_home() -> str:
     rocket, anything = BUILDERS["rocket-new"], BUILDERS["anything"]
     rd = days_left(ROCKET_CUTOFF)
@@ -814,118 +837,131 @@ def build_home() -> str:
          "the four leave your platform and which stay trapped.",
          [("#checker", "Check my platform in 10 seconds &rarr;"), ("/bubble/", "Bubble: what you really own &rarr;")]),
         ("safe", "Small business on an app", "My customers depend on this app.",
-         "Customers should see as little as possible.  Your domain, email, and Stripe account stay yours, and the "
+         "Keep disruption short.  Your domain, email, and Stripe account stay yours, and the "
          "cutover order decides how quiet the switch is.",
-         [("#q3", "Domain, email & payments answer &rarr;"), (STRIPE, f"Get my {PRICE} Escape Plan &rarr;")]),
+         [("#q3", "Domain, email & payments answer &rarr;"), ("/keep-your-domain/", "Keep your domain &rarr;"), (STRIPE, f"Get my {PRICE} Escape Plan &rarr;")]),
         ("", "Freelancer or agency", "I am moving a client's app.",
          "You need a clean technical checklist, a trapped-asset map, and an escalation path when the build is bigger "
          "than a checklist.",
          [("/lovable/", "Lovable cutover checklist &rarr;"), ("/webflow/", "Webflow export map &rarr;"),
           (PROS, "Free triage request at LockInIndex &rarr;")]),
     ]
-    bcards = []
+    sits = []
     for i, (cls, k, h3, p, links) in enumerate(buyers, 1):
         ls = "".join(f'<a href="{href}">{label}</a>' for href, label in links)
-        bcards.append(f'<article class="buyer {cls}" data-buyer="{i}"><p class="buyer-k">{i:02d} &middot; {k}</p><h3>{t(h3)}</h3><p>{t(p)}</p><div class="links">{ls}</div></article>')
+        sits.append(f'<article class="buyer sit {cls}" data-buyer="{i}"><p class="buyer-k">{i:02d} &middot; {k}</p><div><h3>{t(h3)}</h3></div><div><p>{t(p)}</p><div class="links">{ls}</div></div></article>')
 
-    mods = "".join(f'<div class="module"><span class="n">{n}</span><div><h3>{t(h)}</h3><p>{t(p)}</p></div></div>' for n, h, p in MODULES)
+    mods = "".join(f'<li><span class="n">{n}</span><div><h3>{t(h)}</h3><p>{t(p)}</p></div></li>' for n, h, p in MODULES)
 
     guide_cards = {"urgent": [], "safe": []}
     for s in LANDING_SLUGS:
         b = BUILDERS[s]
         if is_shutdown(b):
             meta = f'<span class="g-meta u">SHUTDOWN &middot; {short_date(b["shutdown_date"]).upper()} &middot; {days_left(b["shutdown_date"] + "T23:59:59Z")} DAYS</span>'
-            blurb = b["summary"]
-            guide_cards["urgent"].append(f'<a class="guide" href="/{s}/"><strong>{a(short_name(b))}</strong>{meta}<p>{t(blurb)}</p><span class="go">Cutoff date + first step &rarr;</span></a>')
+            guide_cards["urgent"].append(f'<a class="guide" href="/{s}/"><strong>{a(short_name(b))}</strong>{meta}<p>{t(b["summary"])}</p><span class="go">Cutoff date + first step &rarr;</span></a>')
         else:
             meta = f'<span class="g-meta s">ACTIVE &middot; NOT SHUTTING DOWN &middot; GRADE {b["grade"]}</span>'
             guide_cards["safe"].append(f'<a class="guide" href="/{s}/"><strong>{a(short_name(b))}</strong>{meta}<p>{t(b["summary"])}</p><span class="go">Portability + ownership &rarr;</span></a>')
 
+    faq_items = []
+    for i, (q, ans) in enumerate(qa, 1):
+        faq_items.append(f'<article class="faq-item" id="q{i}"><details{" open" if i == 1 else ""}><summary><h3 class="faq-q"><span class="faq-n">Q{i}</span>'
+                         f'<span class="faq-q-text">{t(q)}</span></h3></summary><p class="faq-a">{t(ans)}</p></details></article>')
+
+    route = [("Hour 00", "Freeze and snapshot", "Stop edits.  Export code, database and files."),
+             ("Hour 06", "Extract and verify", "Restore into GitHub and a new database."),
+             ("Hour 18", "Auth, email and DNS", "Lower TTL.  Re-point OAuth and webhooks."),
+             ("Hour 24", "Owned stack live", "Switch DNS, verify, cancel last.")]
+    route_html = "".join(f'<li><span class="hr">{h}</span><h3>{n}</h3><p>{t(p)}</p></li>' for h, n, p in route)
+
     body = f"""
-<section class="dark hero" aria-labelledby="hero-h">
+<section class="hero home-hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow eyebrow-amber">Emergency Escape Plan &middot; <span class="mono">{PRICE}</span></p>
+      <p class="kicker">Emergency Escape Plan &middot; <span>{PRICE}</span> flat, one-time</p>
       <h1 id="hero-h">Your builder closes in <span data-cd-days="{ROCKET_CUTOFF}">{rd}</span> days.  <span class="amber">{t("Your app does not have to die with it.")}</span></h1>
-      <p class="sub">{t(f"Get a custom, written 24-hour Emergency Escape Plan for your exact platform, auth, database, and domain for {PRICE} flat.  No discovery calls.  No agency retainer.")}</p>
+      <p class="direct" data-answer-first>{t(f"You get a custom, written Emergency Escape Plan for your exact platform, auth, database, and domain: a serialized 2-to-3 page PDF, emailed within 24 hours of receiving your 4 intake details, for {PRICE} flat.  No discovery calls.  No agency retainer.")}</p>
       <div class="cta-row"><a class="btn btn-amber" href="{STRIPE}">Get My {PRICE} Escape Plan &rarr;</a><a class="btn btn-ghost" href="#whats-inside">See what is inside the PDF</a></div>
-      <ul class="proof"><li>24-hour async PDF</li><li>Flat {PRICE}, one-time</li><li>Verified platform teardowns</li></ul>
+      <p class="hero-links"><a href="#checker">Check your platform</a><a href="/export-your-code/">Export your code</a><a href="/move-your-database/">Move your database</a><a href="/keep-your-domain/">Keep your domain</a></p>
+    {sample_mobile()}
     </div>
-    {checker_html()}
+    {sample_sheets()}
   </div>
 </section>
 
-<section class="buyers" id="situation" aria-labelledby="sit-h">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Start here</p><h2 id="sit-h">Which situation are you in?</h2></div>
-    <div class="buyer-grid">{''.join(bcards)}</div>
-  </div>
-</section>
-
-<section class="section" id="timeline" aria-labelledby="tl-hd">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">The sequence</p><h2 id="tl-hd">The 24-Hour Escape Timeline</h2><p class="lede">{t("Every Escape Plan follows the same safe order: freeze, extract, re-point, then switch.  Skipping ahead is how apps lose data and logins.")}</p></div>
-    <div class="tl-wrap">{timeline_svg()}<p class="tl-note">{t("Model sequence.  Your real timeline depends on your app size, data volume, and stack.")}</p></div>
+<section class="ledger" aria-label="Shutdown deadlines">
+  <div class="wrap ledger-in">
+    <p class="ledger-k">Deadline ledger</p>
+    <a class="ledger-row" href="/rocket-new/"><span class="ledger-date">Dec 31<small>2026</small></span><span class="ledger-what"><strong>Rocket.new closes</strong><span>Download your code and data by this date.  <span data-cd-days="{ROCKET_CUTOFF}">{rd}</span> days left.</span></span><span class="ledger-go">Guide &rarr;</span></a>
+    <a class="ledger-row" href="/anything/"><span class="ledger-date">Jan 4<small>2027</small></span><span class="ledger-what"><strong>Anything hosting ends</strong><span>Unexported projects are deleted Mar 4, 2027.  <span data-cd-days="{ANYTHING_CUTOFF}">{days_left(ANYTHING_CUTOFF)}</span> days of hosting left.</span></span><span class="ledger-go">Guide &rarr;</span></a>
   </div>
 </section>
 
 <section class="section section-alt" id="whats-inside" aria-labelledby="in-h">
   <div class="wrap inside-grid">
     <div>
-      <p class="eyebrow">What you get for <span class="mono">{PRICE}</span></p>
+      <p class="eyebrow">What you get for <span>{PRICE}</span></p>
       <h2 id="in-h">{t("One custom PDF.  Four modules.  Delivered within 24 hours.")}</h2>
-      <p class="lede" style="margin-bottom:22px">{t("A serialized 2-to-3 page Emergency Escape Plan written for your exact platform, domain, auth, database, and payments, emailed within 24 hours of receiving your 4 intake details.")}</p>
-      <div class="modules">{mods}</div>
-      <table class="compare">
-        <thead><tr><th scope="col">What matters in a move</th><th scope="col">Free guide or ChatGPT</th><th scope="col">Escape Plan</th></tr></thead>
-        <tbody>
-          <tr><td>Platform-specific cancellation traps</td><td class="no">Often missed</td><td class="yes">Mapped from verified teardowns</td></tr>
-          <tr><td>Ordered sequence for your domain, auth, DB, payments</td><td class="no">Generic</td><td class="yes">Written for your setup</td></tr>
-          <tr><td>Exact cutoff dates and first action today</td><td class="no">May be outdated</td><td class="yes">Verified {short_date(rocket['verified_date'])}</td></tr>
-          <tr><td>Escalation path when the case is too big</td><td class="no">None</td><td class="yes">LockInIndex audits and pros</td></tr>
-        </tbody>
-      </table>
+      <p class="lede">{t("A serialized 2-to-3 page Emergency Escape Plan written for your exact platform, domain, auth, database, and payments, emailed within 24 hours of receiving your 4 intake details.")}</p>
+      <ol class="mod-list">{mods}</ol>
+      <p class="deliver">{t("Pay once on Stripe, email your 4 intake facts to ")}<a href="mailto:{EMAIL}">{EMAIL}</a>{t(", and your plan arrives by email within 24 hours of those details.")}</p>
+      <div class="cta-row" style="margin-bottom:0"><a class="btn btn-amber" href="{STRIPE}">Get My {PRICE} Escape Plan &rarr;</a></div>
     </div>
-    <div class="doc" aria-label="Sample Escape Plan preview">
-      <div class="doc-top"><span class="mono">EMERGENCY ESCAPE PLAN</span><span class="mono doc-id">DOC ID: BE-2026-4812</span></div>
-      <div class="doc-body">
-        <p class="doc-route">ROCKET.NEW &rarr; CLOUDFLARE PAGES + SUPABASE</p>
-        <p class="doc-h">01 Trapped-Asset Risk Map</p>
-        <div class="doc-risk"><div class="k">KEEP: GitHub repo, ZIP, domain</div><div class="x">TRAPPED: hosted data after Dec 31</div></div>
-        <p class="doc-h">02 Ordered Extraction Checklist</p>
-        <ul class="doc-check"><li>Sync every project to GitHub</li><li>Download ZIP archives + APKs</li><li>Export DB, env vars, API keys</li></ul>
-        <p class="doc-h">03 Cutover Sequence</p>
-        <div class="doc-bars"><span style="width:92%"></span><span style="width:78%"></span><span style="width:64%"></span></div>
-        <p class="doc-h">04 Target Stack</p>
-        <div class="doc-bars"><span style="width:84%;background:#A7F3D0"></span><span style="width:58%"></span></div>
+    <p class="swipe-hint">Swipe to see all 3 pages.  Tap a page to open the PDF.</p>
+    <div class="plan-pages" aria-label="Sample Escape Plan pages">
+      <figure><a class="sheet" href="/sample/builderescape-sample-plan.pdf"><img src="/sample/sample-plan-p1.webp" width="1224" height="1584" alt="Sample plan page 1: executive brief, deadline, and trapped-asset risk map" loading="lazy" decoding="async"></a><figcaption>Page 1.  Executive brief and trapped-asset risk map.</figcaption></figure>
+      <figure><a class="sheet" href="/sample/builderescape-sample-plan.pdf"><img src="/sample/sample-plan-p2.webp" width="1224" height="1584" alt="Sample plan page 2: ordered extraction checklist and DNS, email, auth and payment cutover sequence" loading="lazy" decoding="async"></a><figcaption>Page 2.  Extraction checklist and cutover sequence.</figcaption></figure>
+      <div class="wide">
+        <figure><a class="sheet" href="/sample/builderescape-sample-plan.pdf"><img src="/sample/sample-plan-p3.webp" width="1224" height="1584" alt="Sample plan page 3: recommended target stack and next steps" loading="lazy" decoding="async"></a><figcaption>Page 3.  Target stack and next steps.</figcaption></figure>
+        <p class="plan-note">{t("Sample for a fictional Rocket.new app, generated with the same template your plan uses.  Yours is written for your platform and setup.")}  <a href="/sample/builderescape-sample-plan.pdf">Open the sample PDF</a>.  <span class="zoom-hint">Tap any page to open the full PDF.</span></p>
       </div>
-      <div class="doc-foot"><span>PAGE 1 OF 3</span><span>BUILDERESCAPE</span></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="how" aria-labelledby="how-h">
+<section class="buyers" id="situation" aria-labelledby="sit-h">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">How it works</p><h2 id="how-h">{t("Three steps.  No calls.")}</h2></div>
-    <div class="steps">
-      <div class="step"><span class="num">STEP 1</span><h3>Pay <span class="mono">{PRICE}</span> on Stripe</h3><p>{t("One flat, one-time payment through secure Stripe checkout.")}</p></div>
-      <div class="step"><span class="num">STEP 2</span><h3>Email your 4 intake facts</h3><p>{t(f"Send your platform, app URL or repo, hard deadline, and auth, database, and payments setup to {EMAIL}.")}</p></div>
-      <div class="step"><span class="num">STEP 3</span><h3>Receive your custom PDF</h3><p>{t("Your serialized Emergency Escape Plan arrives by email within 24 hours of your intake details.")}</p></div>
-    </div>
-    <div class="cta-row" style="margin-bottom:0"><a class="btn btn-amber" href="{STRIPE}">Get My {PRICE} Escape Plan &rarr;</a></div>
+    <div class="section-head"><p class="eyebrow">Start here</p><h2 id="sit-h">Which situation are you in?</h2></div>
+    <div class="sit-list">{''.join(sits)}</div>
   </div>
 </section>
 
-<section class="section section-alt" id="guides" aria-labelledby="g-h">
+<section class="section" id="timeline" aria-labelledby="tl-hd">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">The sequence</p><h2 id="tl-hd">The 24-Hour Escape Timeline</h2><p class="lede">{t("Every Escape Plan follows the same safe order: freeze, extract, re-point, then switch.  Skipping ahead is how apps lose data and logins.")}</p></div>
+    <ol class="route">{route_html}</ol>
+    <p class="tl-note">{t("Model sequence.  Your real timeline depends on your app size, data volume, and stack.")}</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="checker-section" aria-labelledby="chk-h">
+  <div class="wrap checker-sec">
+    <div class="section-head"><p class="eyebrow">12 platforms</p><h2 id="chk-h">What leaves with you, and what stays trapped?</h2><p class="lede">{t("Pick your builder to see its lock-in grade, the trap that most often breaks a do-it-yourself move, and the first action to take today.")}</p></div>
+    {checker_html()}
+  </div>
+</section>
+
+<section class="section" id="guides" aria-labelledby="g-h">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Platform escape guides</p><h2 id="g-h">Shutting down, or just locked in?</h2><p class="lede">{t("Two builders have real cutoff dates.  Three are active and not shutting down, but each one keeps something behind when you leave.")}</p></div>
     <div class="guide-cols">
       <div class="guide-col urgent"><h3>Active shutdowns</h3><div class="guide-list">{''.join(guide_cards['urgent'])}</div></div>
       <div class="guide-col safe"><h3>Not shutting down: portability &amp; ownership</h3><div class="guide-list">{''.join(guide_cards['safe'])}</div></div>
     </div>
+    <div class="urgent-tasks">
+      <a href="/export-your-code/"><strong>Export your code</strong><span>Rocket.new ZIP and GitHub steps, and the Anything export, from the official docs.</span></a>
+      <a href="/move-your-database/"><strong>Move your database</strong><span>Where the Anything database comes out, and what to check on Rocket.new's Supabase backend.</span></a>
+      <a href="/keep-your-domain/"><strong>Keep your domain</strong><span>Domains bought through Anything, the Dec 28 transfer date, and DNS on your own domain.</span></a>
+    </div>
   </div>
 </section>
-{faq_html(qa, "Buyer questions, answered plainly", "The seven questions every buyer asks before moving an app, with the direct answer first.")}
+
+<section class="section section-alt" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Plain-English answers</p><h2 id="faq-h">Buyer questions, answered plainly</h2><p class="lede">{t("The seven questions every buyer asks before moving an app, with the direct answer first.")}</p></div>
+    <div class="faq-grid">{''.join(faq_items)}</div>
+  </div>
+</section>
 {escalation_strip()}
 """
     blocks = [
@@ -942,13 +978,209 @@ def build_home() -> str:
     return page("/", title, desc, body, blocks, current="/")
 
 
+# --------------------------------------------------------------------------- urgent task pages
+
+TASK_SLUGS = ["export-your-code", "move-your-database", "keep-your-domain"]
+
+SRC = {
+    "rocket_notice": ("Rocket.new app notice: \"Please download your code and data by December 31, 2026\"", "https://www.rocket.new/docs"),
+    "rocket_zip": ("Rocket docs: migrate with code download", "https://docs.rocket.new/help/migrate-to-vercel/code-download"),
+    "rocket_git": ("Rocket docs: migrate with GitHub Sync", "https://docs.rocket.new/help/migrate-to-vercel/github-sync"),
+    "rocket_mobile": ("Rocket docs: migrate your mobile app AI functions before the shutdown", "https://docs.rocket.new/help/migrate-mobile-app"),
+    "rocket_supabase": ("Rocket docs: Supabase overview", "https://docs.rocket.new/build/connectors/supabase/overview"),
+    "rocket_domain": ("Rocket docs: connect a custom domain", "https://docs.rocket.new/build/launch-web/custom-domain"),
+    "any_closure": ("Anything docs: Anything is closing, timeline, export, domain and Stripe steps", "https://www.anything.com/docs/closure"),
+    "any_export": ("Anything docs: export your project code", "https://www.anything.com/docs/share/export"),
+    "any_db": ("Anything docs: built-in PostgreSQL databases", "https://www.anything.com/docs/apps/databases"),
+    "any_domains": ("Anything docs: domains bought through Anything or connected", "https://www.anything.com/docs/launch/domains"),
+    "any_email": ("Anything docs: set up a domain email address", "https://www.anything.com/docs/launch/domain-email"),
+}
+
+
+def src_list(keys: list[str]) -> str:
+    lis = "".join(f'<li><a href="{a(SRC[k][1])}" rel="noopener">{t(SRC[k][0])}</a><span class="mono">{a(SRC[k][1])}</span></li>' for k in keys)
+    return f'<ul class="sources src-list">{lis}</ul>'
+
+
+def steps_list(items: list[tuple[str, str, str]]) -> str:
+    out = []
+    for h, p, extra in items:
+        ex = f"<ul>{''.join(f'<li>{t(x)}</li>' for x in extra.split('|'))}</ul>" if extra else ""
+        out.append(f"<li><h3>{t(h)}</h3><p>{t(p)}</p>{ex}</li>")
+    return f'<ol class="psteps">{"".join(out)}</ol>'
+
+
+def dates_box(title: str, rows: list[tuple[str, str, bool]]) -> str:
+    dl = "".join(f'<div{" class=\"past\"" if past else ""}><dt>{a(d)}</dt><dd>{t(x)}</dd></div>' for d, x, past in rows)
+    return f'<aside class="dates-box" aria-label="{a(title)}"><h2>{t(title)}</h2><dl class="dl">{dl}</dl></aside>'
+
+
+TASKS = {
+    "export-your-code": {
+        "title": "Export Your Code Before Rocket.new or Anything Shuts Down | BuilderEscape",
+        "desc": "How to download your code from Rocket.new before December 31, 2026 and from Anything before March 4, 2027, with the official steps and sources.",
+        "h1": "How do I export my code before my builder shuts down?",
+        "kicker": "Urgent question: exporting your code",
+        "answer": "On Rocket.new, download each project as a ZIP from Preview, the three-dot menu, then Code, or push it to GitHub, and do it by December 31, 2026.  On Anything, go to anything.com/migrate while logged in and choose Export: Anything emails you a link to one ZIP with your code, database, assets, and secrets, and projects that are not exported are permanently deleted on March 4, 2027.",
+        "dates_title": "Deadlines that matter for your code",
+        "dates": [
+            ("Dec 31, 2026", "Rocket.new asks you to download your code and data by this date.", False),
+            ("Jan 4, 2027", "Anything hosting turns off and apps go offline.  You can still export after this date.", False),
+            ("Mar 4, 2027", "Anything permanently deletes projects, databases, assets and secrets that were not migrated or exported.", False),
+        ],
+        "cols": [
+            ("Rocket.new", "", [
+                ("Open the code view", "Open your project in Rocket.  Go to Preview, open the three-dot menu, then choose Code.", ""),
+                ("Download the ZIP", "Click the Download icon in the top bar, then extract the ZIP on your computer.  Rocket's FAQ says code download needs a paid plan (Pro or above).", ""),
+                ("Or push to GitHub", "Click the GitHub icon in the toolbar, connect GitHub, and click Push.  Rocket creates a repository for you.  GitHub sync also needs a paid plan.", ""),
+                ("Save your environment file", "Copy the variables from Rocket's .env or env.json file into the same file in your repository, and set NEXT_PUBLIC_SITE_URL to your own domain.", ""),
+                ("Keep a second copy", "Store the ZIP somewhere outside Rocket, such as your own computer and a private repository, and open it once to confirm the files are there.", ""),
+            ]),
+            ("Anything", "b", [
+                ("Sign in and open the migrate page", "Go to anything.com/migrate while logged in.  Export works on free and paid accounts.", ""),
+                ("Choose Export", "Select Export and click Continue to export.  Pick projects one by one or click Select all.  If you have more than one organization, choose it from the dropdown.", ""),
+                ("Get the ZIP by email", "Click Export selected.  Anything emails a link to one ZIP with your code, database, assets, and secrets.", ""),
+                ("Single project shortcut", "To grab one project's code only, open its Code tab and click Download Project.", ""),
+                ("Put the code in your own repository", "Unzip the export, push the code to a GitHub repository you own, and keep the database, assets and secrets from the ZIP with it.", ""),
+            ]),
+        ],
+        "note": "Moving a mobile app?  Rocket says the AI function URLs in a mobile app's env.json stop working after the Rocket shutdown, so chat, image generation and image editing features need to be hosted on your own Supabase, Netlify or Vercel account.",
+        "sources": ["rocket_notice", "rocket_zip", "rocket_git", "rocket_mobile", "any_closure", "any_export"],
+        "guide_links": [("/rocket-new/", "Rocket.new escape guide"), ("/anything/", "Anything escape guide")],
+    },
+    "move-your-database": {
+        "title": "Move Your Database Off Anything or Rocket.new Before Shutdown | BuilderEscape",
+        "desc": "How to get your database out of Anything before the March 4, 2027 deletion and what to check on Rocket.new before December 31, 2026.",
+        "h1": "How do I move my database before my builder shuts down?",
+        "kicker": "Urgent question: moving your database",
+        "answer": "On Anything, your database comes out inside the export ZIP from anything.com/migrate, together with your code, assets and secrets, and Anything permanently deletes databases that were not migrated or exported on March 4, 2027.  On Rocket.new, the usual backend is Supabase, which you connect from your own Supabase account, so first confirm which Supabase project holds your data and that you can sign in to it, then download your code and data by December 31, 2026.",
+        "dates_title": "Deadlines that matter for your data",
+        "dates": [
+            ("Dec 31, 2026", "Rocket.new asks you to download your code and data by this date.", False),
+            ("Jan 4, 2027", "Anything hosting turns off and apps go offline.", False),
+            ("Mar 4, 2027", "Anything permanently deletes databases that were not migrated or exported.", False),
+        ],
+        "cols": [
+            ("Anything", "", [
+                ("Export every project", "At anything.com/migrate, choose Export, select your projects, and click Export selected.  The emailed ZIP holds code, database, assets, and secrets.", ""),
+                ("Know which database is live", "Anything gives each project a development and a production database.  Data stays separate, and test data from building does not appear in the live app.", ""),
+                ("Large projects", "For the Replit path, a ZIP up to 200 MB goes straight into Replit.  For larger projects, Anything says to export code and secrets first, then the database and assets separately.", ""),
+                ("Restore it on a host you control", "Restore the database on your own Postgres host, point the app at the new connection details from your exported secrets, and compare row counts with the live app.", ""),
+                ("Keep the export archived", "Keep the ZIP in two places outside Anything until the new app has served real traffic.", ""),
+            ]),
+            ("Rocket.new", "b", [
+                ("Find the Supabase project", "Supabase is the foundational backend for most Rocket apps.  It connects through OAuth at workspace level, so check the Connectors tab for the linked project.", ""),
+                ("Confirm you control it", "Sign in to Supabase and confirm the project is in an account you own.  If it is, your tables, auth users and storage stay in that project when Rocket closes.", ""),
+                ("Save schema changes", "If Rocket shows a Push to Supabase button, migration scripts for your schema and row-level security policies can be pushed from there.", ""),
+                ("Download code and data", "Rocket asks you to download your code and data by December 31, 2026.  Keep the environment variables that point the app at its database.", ""),
+                ("Test on the new host", "Deploy the exported code to your new host, connect it to the same database, and click through sign-up, login and one saved record.", ""),
+            ]),
+        ],
+        "note": "User passwords are a separate question from tables.  Check what your auth provider stores and plan for users to sign in again if password hashes cannot move.",
+        "sources": ["any_closure", "any_db", "rocket_notice", "rocket_supabase", "rocket_zip"],
+        "guide_links": [("/anything/", "Anything escape guide"), ("/rocket-new/", "Rocket.new escape guide")],
+    },
+    "keep-your-domain": {
+        "title": "Keep Your Domain When Anything or Rocket.new Shuts Down | BuilderEscape",
+        "desc": "How to keep a domain bought through Anything, including the December 28, 2026 transfer date, and how to move a custom domain off Rocket.new hosting.",
+        "h1": "How do I keep my domain when my builder shuts down?",
+        "kicker": "Urgent question: keeping your domain",
+        "answer": "If you bought your domain through Anything, Anything says you can take it with you.  A transfer to another registrar should be started by December 28, 2026, and the domain must be at least 60 days old.  Anything's other route, a free move into your own name.com account, had a request date of December 21, 2026, which has passed, so ask Anything support if you need it.  If you brought your own domain, it stays at your registrar, and you point its DNS at your new host before Anything hosting turns off on January 4, 2027 or Rocket.new closes on December 31, 2026.",
+        "dates_title": "Domain dates to know",
+        "dates": [
+            ("Dec 21, 2026", "Anything's request date for the free move to your own name.com account.  This date has passed.", True),
+            ("Dec 28, 2026", "Anything's start-by date for transferring a domain bought through Anything to another registrar.", False),
+            ("Dec 31, 2026", "Rocket.new closes, and hosted custom-domain sites go offline.", False),
+            ("Jan 4, 2027", "Anything hosting turns off.  Your .created.app address can stop working from this date.", False),
+        ],
+        "cols": [
+            ("Domain bought through Anything", "", [
+                ("Find your domains page", "Open your team's Domains page in Anything.  Domains bought through Anything are registered at name.com.", ""),
+                ("Transfer to another registrar", "Click Transfer out next to the domain and open the confirmation link Anything emails you.  It works once and expires after 30 minutes, and it shows your transfer code one time.", ""),
+                ("Start and approve", "Start the transfer at your new registrar with that code and approve the email they send.  Most transfers take about 5 days, and the new registrar charges for one year of registration.", ""),
+                ("Recreate DNS first", "Before the transfer finishes, recreate your DNS records at the new registrar so your site and email stay up.", ""),
+                ("Email stays separate", "Your email provider's MX records, plus SPF and DKIM, live in the same DNS settings.  Copy them across with the web records.", ""),
+            ]),
+            ("Domain you connected yourself", "b", [
+                ("Confirm the registrar", "Log in to the company where you bought or renew the domain, such as GoDaddy, Namecheap or Cloudflare.  That is where DNS changes are made.", ""),
+                ("Snapshot DNS", "Copy every record in the zone, including MX, SPF, DKIM and DMARC, before you change anything.", ""),
+                ("Add the new host", "Add your domain on the new host and use the DNS records it gives you.  On Vercel, for example, that is Domains, then Add Existing.", ""),
+                ("Remove the old records", "Remove the existing DNS records that point to the old builder so your domain points to the new host.", ""),
+                ("Switch before the cutoff", "Point your domain at the new host and share the new address before hosting ends, then check the result on a DNS checker.", ""),
+            ]),
+        ],
+        "note": "If your app takes payments, Anything says to release your Stripe account only after your new app is live, using Release Stripe account under Payments on the migrate page.",
+        "sources": ["any_closure", "any_domains", "any_email", "rocket_domain", "rocket_zip", "rocket_notice"],
+        "guide_links": [("/anything/", "Anything escape guide"), ("/rocket-new/", "Rocket.new escape guide")],
+    },
+}
+
+
+def build_task(slug: str) -> str:
+    T = TASKS[slug]
+    path = f"/{slug}/"
+    cols = []
+    for name, cls, steps in T["cols"]:
+        cols.append(f'<div class="plat {cls}"><p class="pk">{a(name)}</p>{steps_list(steps)}</div>')
+    others = "".join(f'<a class="btn btn-line btn-sm" href="/{s}/">{a({"export-your-code": "Export your code", "move-your-database": "Move your database", "keep-your-domain": "Keep your domain"}[s])}</a>'
+                     for s in TASK_SLUGS if s != slug)
+    guides = "".join(f'<a class="btn btn-line btn-sm" href="{h}">{a(l)}</a>' for h, l in T["guide_links"])
+    body = f"""
+<section class="hero task-hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{a(T["kicker"].split(": ")[1].capitalize())}</li></ol></nav>
+      <p class="kicker">{a(T["kicker"])}</p>
+      <h1 id="hero-h">{t(T["h1"])}</h1>
+      <p class="task-answer" data-answer-first>{t(T["answer"])}</p>
+      <div class="cta-row"><a class="btn btn-amber" href="{STRIPE}">Get My {PRICE} Escape Plan &rarr;</a><a class="btn btn-ghost" href="#steps">Read the steps</a></div>
+      <ul class="proof"><li>Official sources linked</li><li>Checked {short_date(TODAY.isoformat())}</li><li>Flat {PRICE} plan, one-time</li></ul>
+    </div>
+    {dates_box(T["dates_title"], T["dates"])}
+  </div>
+</section>
+
+<section class="section" id="steps" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Step by step</p><h2 id="st-h">The steps, from the official docs</h2></div>
+    <div class="steps-cols">{''.join(cols)}</div>
+    <div class="warn-box"><p>{t(T["note"])}</p></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="sources" aria-labelledby="src-h">
+  <div class="wrap src-two">
+    <div>
+      <p class="eyebrow">Official sources</p><h2 id="src-h" style="font-size:1.6rem">{t(f"Checked {long_date(TODAY.isoformat())}")}</h2>
+      {src_list(T["sources"])}
+    </div>
+    <div class="note-box">
+      <p><strong>{t(f"Want this written for your exact setup?")}</strong>  {t(f"The {PRICE} Emergency Escape Plan is a custom 2-to-3 page PDF with your trapped-asset map, extraction order and cutover sequence, emailed within 24 hours of receiving your 4 intake details.")}</p>
+      <div class="cta-row" style="margin:14px 0 0"><a class="btn btn-amber btn-sm" href="{STRIPE}">Get My {PRICE} Escape Plan &rarr;</a></div>
+    </div>
+  </div>
+</section>
+{escalation_strip()}
+<section class="section section-alt" aria-labelledby="ot-h" style="padding:36px 0">
+  <div class="wrap"><h2 id="ot-h" style="font-size:1.3rem">More urgent questions</h2><div class="others">{others}</div>
+  <h2 style="font-size:1.3rem;margin-top:26px">Platform escape guides</h2><div class="others">{guides}</div></div>
+</section>
+"""
+    blocks = [
+        org_ld(),
+        webpage_ld(path, T["title"], T["desc"]),
+        breadcrumb_ld([("Home", "/"), (T["h1"].rstrip("?"), path)]),
+    ]
+    return page(path, T["title"], T["desc"], body, blocks, current=path)
+
+
 # --------------------------------------------------------------------------- landing pages
 
 LANDING = {
     "rocket-new": {
         "h1": "Rocket.new shuts down permanently on December 31, 2026.",
         "lead": "Yes, your app goes down: all accounts, projects, data, and hosted custom-domain sites go offline on Dec 31, 2026.  Export to GitHub and a local ZIP today, then move your domain to a host you own before the cutoff.",
-        "q1": "Yes.  Rocket.new closes permanently on December 31, 2026, and all accounts, projects, data, and hosted custom-domain sites go offline that day.  As of December 21, 2026 that leaves {days} days, so export today and point your domain at an owned host before the cutoff.",
+        "q1": "Yes.  Rocket.new closes permanently on December 31, 2026, and all accounts, projects, data, and hosted custom-domain sites go offline that day.  As of December 22, 2026 that leaves {days} days, so export today and point your domain at an owned host before the cutoff.",
         "q2_first": "Yes, but only what you pull out before December 31, 2026.",
         "q2_extra": "Connected databases, environment variables, and API keys are a separate export step, so do them yourself.",
         "q3": "On Rocket.new, hosted custom-domain sites go offline on December 31, 2026, so your new host must be serving your domain before then or customers will see the site go dark.",
@@ -960,7 +1192,7 @@ LANDING = {
     "anything": {
         "h1": "Anything hosting shuts off January 4, 2027.",
         "lead": "Yes, your app goes down: the Anything editor turned off Dec 11, 2026, live hosting ends Jan 4, 2027, and every unexported project is permanently deleted Mar 4, 2027.  Open anything.com/migrate today.",
-        "q1": "Yes.  Anything hosting shuts off on January 4, 2027, the editor already turned off on December 11, 2026, and every unexported project is permanently deleted on March 4, 2027.  As of December 21, 2026 that leaves {days} days of live hosting, so export today at anything.com/migrate.",
+        "q1": "Yes.  Anything hosting shuts off on January 4, 2027, the editor already turned off on December 11, 2026, and every unexported project is permanently deleted on March 4, 2027.  As of December 22, 2026 that leaves {days} days of live hosting, so export today at anything.com/migrate.",
         "q2_first": "Yes, if you export before the cutoffs: the Anything migration ZIP includes code, database, assets, and secrets.",
         "q2_extra": "Run the export on every single project, even if you also test the Replit transfer.",
         "q3": "On Anything, live hosting ends on January 4, 2027, so your new host must be serving your domain before then or customers will see the app go dark.",
@@ -1136,7 +1368,8 @@ def build_landing(slug: str) -> str:
 {faq_html(qa, f"{name}: the 7 buyer questions, answered plainly", f"Direct answers first, built from our verified {name} teardown.")}
 {escalation_strip()}
 <section class="section section-alt" aria-labelledby="ot-h" style="padding:40px 0">
-  <div class="wrap"><h2 id="ot-h" style="font-size:1.2rem">Other escape guides</h2><div class="others">{others}</div></div>
+  <div class="wrap"><h2 id="ot-h" style="font-size:1.2rem">Other escape guides</h2><div class="others">{others}</div>
+  <h2 style="font-size:1.2rem;margin-top:24px">Urgent questions</h2><div class="others"><a class="btn btn-line btn-sm" href="/export-your-code/">Export your code</a><a class="btn btn-line btn-sm" href="/move-your-database/">Move your database</a><a class="btn btn-line btn-sm" href="/keep-your-domain/">Keep your domain</a></div></div>
 </section>
 """
     blocks = [
@@ -1239,11 +1472,25 @@ def main() -> None:
     write("index.html", build_home())
     for s in LANDING_SLUGS:
         write(f"{s}/index.html", build_landing(s))
+    for s in TASK_SLUGS:
+        write(f"{s}/index.html", build_task(s))
     write("confirmed/index.html", build_confirmed())
     write("404.html", build_404())
     write("favicon.svg", FAVICON_SVG)
+    shutil.copytree(ROOT / "assets" / "fonts", DIST / "assets" / "fonts", dirs_exist_ok=True)
+    (DIST / "sample").mkdir(exist_ok=True)
+    for f in sorted((ROOT / "assets" / "sample").iterdir()):
+        shutil.copy2(f, DIST / "sample" / f.name)
+    llms = ["# BuilderEscape", "", "> Written 24-hour Emergency Escape Plans for apps stuck on closing or lock-in-heavy builders.  The Emergency Escape Plan is " + PRICE + " flat, one-time.", "",
+            "Rocket.new closes December 31, 2026.  Anything hosting ends January 4, 2027, and unexported Anything projects are permanently deleted March 4, 2027.  Facts checked " + long_date(TODAY.isoformat()) + ".", "",
+            "## Pages", "", f"- [Home]({SITE}/): the {PRICE} Emergency Escape Plan, sample plan, platform checker and buyer FAQ."]
+    llms += [f"- [{short_name(BUILDERS[x])} escape guide]({SITE}/{x}/): {BUILDERS[x]['summary']}" for x in LANDING_SLUGS]
+    llms += [f"- [{TASKS[x]['h1']}]({SITE}/{x}/)" for x in TASK_SLUGS]
+    llms += ["", "## Contact", "", f"- {EMAIL}", ""]
+    write("llms.txt", chr(10).join(llms))
+    write("_headers", "/assets/fonts/*" + chr(10) + "  Cache-Control: public, max-age=31536000, immutable" + chr(10) + "/sample/*" + chr(10) + "  Cache-Control: public, max-age=86400" + chr(10))
     write("og-image.svg", og_image_svg())
-    urls = ["/"] + [f"/{s}/" for s in LANDING_SLUGS]
+    urls = ["/"] + [f"/{s}/" for s in LANDING_SLUGS] + [f"/{s}/" for s in TASK_SLUGS]
     sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
