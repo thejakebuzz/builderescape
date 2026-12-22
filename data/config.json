@@ -1,0 +1,42 @@
+{
+  "brand": "BuilderEscape",
+  "domain": "builderescape.com",
+  "site_url": "https://builderescape.com",
+  "email": "inquiries@builderescape.com",
+  "offer": {
+    "name": "Emergency Escape Plan",
+    "price_display": "$49.95",
+    "price_cents": 4995,
+    "sla": "24-hour async PDF delivery",
+    "stripe_payment_link": "https://buy.stripe.com/8x200c7O39bqcmT3E7awo0S",
+    "stripe_product_id": "prod_Vr1MP2oQojguFE",
+    "stripe_price_id": "price_1UpJJV3Cejvx8DX8qSBHRnyi",
+    "confirmed_url": "https://builderescape.com/confirmed/"
+  },
+  "escalation": {
+    "lockinindex_audit_url": "https://lockinindex.com/audit/",
+    "lockinindex_pros_url": "https://lockinindex.com/pros/",
+    "lockinindex_home_url": "https://lockinindex.com/"
+  },
+  "featured_checker_slugs": [
+    "rocket-new",
+    "anything",
+    "bubble",
+    "lovable",
+    "replit",
+    "base44",
+    "webflow",
+    "wix",
+    "framer",
+    "glide",
+    "squarespace",
+    "shopify"
+  ],
+  "landing_page_slugs": [
+    "rocket-new",
+    "anything",
+    "bubble",
+    "lovable",
+    "webflow"
+  ]
+}
