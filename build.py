@@ -617,6 +617,8 @@ def page(path: str, title: str, desc: str, body: str, blocks: list[dict], robots
 <link rel="preload" href="/assets/fonts/publicsans.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}{REDESIGN_CSS}</style>
 {ld}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H0VYZK168B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-H0VYZK168B');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
